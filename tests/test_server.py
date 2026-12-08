@@ -1,0 +1,27 @@
+"""Tests for the Flask HTTP server."""
+
+from flask.testing import FlaskClient
+
+
+def test_ping_returns_ok(client: FlaskClient) -> None:
+    """The ping route returns a successful JSON response."""
+    response = client.get("/ping")
+
+    assert response.status_code == 200, "Ping should return HTTP 200"
+    assert response.get_json() == {"status": "ok"}, "Ping should identify the server as healthy"
+
+
+def test_status_returns_running(client: FlaskClient) -> None:
+    """The status route identifies the running service."""
+    response = client.get("/status")
+
+    assert response.status_code == 200, "Status should return HTTP 200"
+    assert response.get_json() == {"service": "dev-stage-noah", "status": "running"}
+
+
+def test_unknown_route_returns_not_found(client: FlaskClient) -> None:
+    """Unknown routes return a JSON not-found response."""
+    response = client.get("/unknown")
+
+    assert response.status_code == 404, "Unknown routes should return HTTP 404"
+    assert response.get_json() == {"error": "not_found"}

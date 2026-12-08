@@ -1,0 +1,33 @@
+"""Flask HTTP server implementation."""
+
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+
+@app.get("/ping")
+def ping() -> tuple[object, int]:
+    """Return the service health status."""
+    return jsonify(status="ok"), 200
+
+
+@app.get("/status")
+def status() -> tuple[object, int]:
+    """Return the current service status."""
+    return jsonify(status="running", service="dev-stage-noah"), 200
+
+
+@app.errorhandler(404)
+def route_not_found(_error: Exception) -> tuple[object, int]:
+    """Return a JSON response for unknown routes."""
+    return jsonify(error="not_found"), 404
+
+
+def run_server(host: str, port: int) -> None:
+    """Run the Flask development server.
+
+    Args:
+        host: Interface on which the server listens.
+        port: TCP port on which the server listens.
+    """
+    app.run(host=host, port=port, threaded=True)
