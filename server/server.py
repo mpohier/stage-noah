@@ -1,10 +1,16 @@
 """Flask HTTP server implementation."""
 
+import socket
+import sys
+
 from flask import Flask, jsonify, request
 
 from server.config import Config
 
 app = Flask(__name__)
+
+PYTHON_VERSION = f"{sys.version_info.major}.{sys.version_info.minor}"
+RUNTIME_HOST = socket.gethostname()
 
 
 @app.get("/ping")
@@ -22,6 +28,21 @@ def status() -> tuple[object, int]:
             status="running",
             service=current_config.service_name,
             version=current_config.service_version,
+        ),
+        200,
+    )
+
+
+@app.get("/info")
+def info() -> tuple[object, int]:
+    """Return runtime metadata for the service."""
+    current_config = Config.from_env()
+    return (
+        jsonify(
+            service=current_config.service_name,
+            version=current_config.service_version,
+            python=PYTHON_VERSION,
+            host=RUNTIME_HOST,
         ),
         200,
     )

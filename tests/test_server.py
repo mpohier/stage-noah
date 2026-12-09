@@ -1,5 +1,8 @@
 """Tests for the Flask HTTP server."""
 
+import socket
+import sys
+
 from flask.testing import FlaskClient
 import pytest
 
@@ -41,6 +44,34 @@ def test_status_uses_environment_variables(
         "status": "running",
         "version": "0.2.0",
     }
+
+
+def test_info_returns_runtime_metadata(client: FlaskClient) -> None:
+    """The info route returns service metadata, Python version, and host."""
+    response = client.get("/info")
+    expected_python = f"{sys.version_info.major}.{sys.version_info.minor}"
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["service"] == "dev-stage-noah"
+    assert payload["version"] == "0.1.0"
+    assert payload["python"] == expected_python
+    assert payload["host"] == socket.gethostname()
+
+
+def test_info_uses_environment_variables(
+    client: FlaskClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The info route reflects custom service name and version from env."""
+    monkeypatch.setenv("SERVICE_NAME", "mon-service")
+    monkeypatch.setenv("SERVICE_VERSION", "0.2.0")
+
+    response = client.get("/info")
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload["service"] == "mon-service"
+    assert payload["version"] == "0.2.0"
 
 
 def test_config_from_env_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
