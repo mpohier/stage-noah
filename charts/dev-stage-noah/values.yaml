@@ -11,7 +11,19 @@ service:
   targetPort: 8080
 
 env:
-  serviceName: dev-stage-noah
-  serviceVersion: "0.1.0"
-  webHost: "0.0.0.0"
-  webPort: "8080"
+  WEB_HOST: "0.0.0.0"
+  WEB_PORT: "8080"
+  SERVICE_NAME: "dev-stage-noah"
+  SERVICE_VERSION: "0.1.0"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  enabled: true
+  path: /ping
