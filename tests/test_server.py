@@ -1,6 +1,9 @@
 """Tests for the Flask HTTP server."""
 
 from flask.testing import FlaskClient
+import pytest
+
+from server.config import Config
 
 
 def test_ping_returns_ok(client: FlaskClient) -> None:
@@ -12,11 +15,43 @@ def test_ping_returns_ok(client: FlaskClient) -> None:
 
 
 def test_status_returns_running(client: FlaskClient) -> None:
-    """The status route identifies the running service."""
+    """The status route identifies the running service and its version."""
     response = client.get("/status")
 
     assert response.status_code == 200, "Status should return HTTP 200"
-    assert response.get_json() == {"service": "dev-stage-noah", "status": "running"}
+    assert response.get_json() == {
+        "service": "dev-stage-noah",
+        "status": "running",
+        "version": "0.1.0",
+    }
+
+
+def test_status_uses_environment_variables(
+    client: FlaskClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The status route reflects configured environment variables."""
+    monkeypatch.setenv("SERVICE_NAME", "mon-service")
+    monkeypatch.setenv("SERVICE_VERSION", "0.2.0")
+
+    response = client.get("/status")
+
+    assert response.status_code == 200
+    assert response.get_json() == {
+        "service": "mon-service",
+        "status": "running",
+        "version": "0.2.0",
+    }
+
+
+def test_config_from_env_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Config.from_env reads host and port overrides from the environment."""
+    monkeypatch.setenv("WEB_HOST", "0.0.0.0")
+    monkeypatch.setenv("WEB_PORT", "9000")
+
+    cfg = Config.from_env()
+
+    assert cfg.web_host == "0.0.0.0"
+    assert cfg.web_port == 9000
 
 
 def test_hello_default(client: FlaskClient) -> None:
