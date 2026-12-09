@@ -1,0 +1,35 @@
+replicaCount: 1
+
+image:
+  repository: dev-stage-noah
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8081
+
+env:
+  WEB_HOST: "0.0.0.0"
+  WEB_PORT: "8081"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  enabled: true
+  path: /ping
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+ingress:
+  enabled: false
+  className: nginx
+  host: dev-stage-noah.local
+  path: /
+  pathType: Prefix
