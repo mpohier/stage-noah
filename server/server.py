@@ -26,6 +26,15 @@ def hello() -> tuple[object, int]:
     return jsonify(message="Hello"), 200
 
 
+@app.post("/echo")
+def echo() -> tuple[object, int]:
+    """Echo a JSON object body or return a 400 error if invalid."""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify(error="invalid_json"), 400
+    return jsonify(data), 200
+
+
 @app.errorhandler(404)
 def route_not_found(_error: Exception) -> tuple[object, int]:
     """Return a JSON response for unknown routes."""
