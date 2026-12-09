@@ -33,4 +33,4 @@ Une personne qui ne connaît pas le projet doit pouvoir :
 7. appeler `/ping` successivement via le Pod, le Service et l'Ingress ;
 8. supprimer les ressources créées.
 
-[Exercice précédent](20-values-helm.md) · [Retour au parcours](README.md)
+[Exercice précédent](20-values-helm.md) · [Retour au parcours](README.md) · [Exercice suivant](22-rebase-main.md)

@@ -47,6 +47,7 @@ Le démarrage du projet est décrit dans le [README principal](../../README.md).
 19. [Automatiser Kind et Helm avec Make](19-make-kubernetes.md)
 20. [Rendre le chart configurable](20-values-helm.md)
 21. [Compléter la documentation](21-documentation.md)
+22. [Rebaser une branche de développement sur `main`](22-rebase-main.md)
 
 ## Exercices bonus
 
