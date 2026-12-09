@@ -3,16 +3,19 @@ kind: Deployment
 metadata:
   name: {{ include "dev-stage-noah.fullname" . }}
   labels:
-    {{- include "dev-stage-noah.labels" . | nindent 4 }}
+    app.kubernetes.io/name: {{ .Chart.Name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      {{- include "dev-stage-noah.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/name: {{ .Chart.Name }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        {{- include "dev-stage-noah.labels" . | nindent 8 }}
+        app.kubernetes.io/name: {{ .Chart.Name }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
       containers:
         - name: {{ .Chart.Name }}
@@ -20,26 +23,26 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - name: http
-              containerPort: 8080
+              containerPort: {{ .Values.service.port }}
               protocol: TCP
           env:
-            - name: SERVICE_NAME
-              value: {{ .Values.env.serviceName | quote }}
-            - name: SERVICE_VERSION
-              value: {{ .Values.env.serviceVersion | quote }}
             - name: WEB_HOST
-              value: {{ .Values.env.webHost | quote }}
+              value: {{ .Values.env.WEB_HOST | quote }}
             - name: WEB_PORT
-              value: {{ .Values.env.webPort | quote }}
-          livenessProbe:
-            httpGet:
-              path: /ping
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 10
+              value: {{ .Values.env.WEB_PORT | quote }}
+          {{- if .Values.probes.enabled }}
           readinessProbe:
             httpGet:
-              path: /ping
-              port: 8080
-            initialDelaySeconds: 5
-            periodSeconds: 5
+              path: {{ .Values.probes.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.periodSeconds }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.probes.path }}
+              port: http
+            initialDelaySeconds: {{ .Values.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.probes.periodSeconds }}
+          {{- end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

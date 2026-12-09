@@ -2,19 +2,16 @@ replicaCount: 1
 
 image:
   repository: dev-stage-noah
-  tag: "latest"
+  tag: latest
   pullPolicy: IfNotPresent
 
 service:
   type: ClusterIP
-  port: 8080
-  targetPort: 8080
+  port: 8081
 
 env:
   WEB_HOST: "0.0.0.0"
-  WEB_PORT: "8080"
-  SERVICE_NAME: "dev-stage-noah"
-  SERVICE_VERSION: "0.1.0"
+  WEB_PORT: "8081"
 
 resources:
   requests:
@@ -27,3 +24,12 @@ resources:
 probes:
   enabled: true
   path: /ping
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+ingress:
+  enabled: false
+  className: nginx
+  host: dev-stage-noah.local
+  path: /
+  pathType: Prefix
