@@ -40,10 +40,13 @@ Le démarrage du projet est décrit dans le [README principal](../../README.md).
 12. [Créer un cluster Kind](12-cluster-kind.md)
 13. [Charger l'image dans Kind](13-image-kind.md)
 14. [Installer le chart avec Helm](14-helm-install.md)
-15. [Tester le service dans Kubernetes](15-test-kubernetes.md)
-16. [Automatiser Kind et Helm avec Make](16-make-kubernetes.md)
-17. [Rendre le chart configurable](17-values-helm.md)
-18. [Compléter la documentation](18-documentation.md)
+15. [Tester directement le Pod](15-test-kubernetes.md)
+16. [Ajouter un Service Kubernetes](16-service-kubernetes.md)
+17. [Installer un contrôleur Ingress](17-controleur-ingress.md)
+18. [Ajouter un Ingress et tester le routage](18-ingress.md)
+19. [Automatiser Kind et Helm avec Make](19-make-kubernetes.md)
+20. [Rendre le chart configurable](20-values-helm.md)
+21. [Compléter la documentation](21-documentation.md)
 
 ## Exercices bonus
 
@@ -51,7 +54,6 @@ Le démarrage du projet est décrit dans le [README principal](../../README.md).
 - Créer des tests Helm avec `helm-unittest`.
 - Déplacer la configuration non sensible dans une `ConfigMap`.
 - Ajouter un exemple de `Secret` avec une donnée fictive, sans secret réel dans Git.
-- Exposer le service avec un `Ingress` optionnel.
 - Mesurer et réduire la taille de l'image Docker.
 
 ## Résultat attendu

@@ -1,26 +1,28 @@
-# Exercice 15 : tester le service dans Kubernetes
+# Exercice 15 : tester directement le Pod
 
 ## Objectif
 
-Accéder à un `Service` Kubernetes depuis la machine locale.
+Accéder directement au conteneur déployé sans passer par un `Service` ni un `Ingress`.
 
 ## Consignes
 
-Créer un port-forward vers le service :
+Créer un port-forward vers le `Deployment` :
 
 ```bash
-kubectl port-forward service/dev-stage-noah 8080:8080
+kubectl port-forward deployment/dev-stage-noah 18080:8080
 ```
 
 Dans un autre terminal, tester les routes :
 
 ```bash
-curl http://127.0.0.1:8080/ping
-curl http://127.0.0.1:8080/status
+curl http://127.0.0.1:18080/ping
+curl http://127.0.0.1:18080/status
 ```
+
+Arrêter ensuite le port-forward avec `Ctrl+C`.
 
 ## Critères de réussite
 
-Les deux routes renvoient le code HTTP `200` et le JSON attendu.
+Les deux routes renvoient le code HTTP `200` et le JSON attendu. Cette étape valide uniquement la chaîne `machine locale -> port-forward -> Pod`.
 
-[Exercice précédent](14-helm-install.md) · [Retour au parcours](README.md) · [Exercice suivant](16-make-kubernetes.md)
+[Exercice précédent](14-helm-install.md) · [Retour au parcours](README.md) · [Exercice suivant](16-service-kubernetes.md)

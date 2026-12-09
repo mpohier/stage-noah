@@ -17,10 +17,9 @@ Puis simplifier le contenu pour conserver au minimum :
 - `Chart.yaml` ;
 - `values.yaml` ;
 - `_helpers.tpl` ;
-- un `Deployment` ;
-- un `Service` de type `ClusterIP`.
+- un `Deployment`.
 
-Supprimer les ressources qui ne sont pas utilisées.
+Le `Service` sera ajouté lors d'un exercice ultérieur. Supprimer les autres ressources qui ne sont pas utilisées.
 
 ## Critères de réussite
 

@@ -17,14 +17,15 @@ Attendre que le déploiement soit prêt :
 ```bash
 kubectl rollout status deployment/dev-stage-noah
 kubectl get pods
-kubectl get services
 ```
+
+À cette étape, le serveur est déployé mais n'a pas encore de `Service` Kubernetes.
 
 ## Critères de réussite
 
 - le Pod est en état `Running` ;
 - les probes sont réussies ;
 - le Pod est `Ready` ;
-- le `Service` existe.
+- le conteneur utilise bien l'image chargée dans Kind.
 
 [Exercice précédent](13-image-kind.md) · [Retour au parcours](README.md) · [Exercice suivant](15-test-kubernetes.md)
