@@ -37,6 +37,27 @@ def test_hello_with_name(client: FlaskClient) -> None:
     assert response.get_json() == {"message": "Hello Noah"}
 
 
+def test_echo_valid_json(client: FlaskClient) -> None:
+    """The echo route returns the exact JSON object with HTTP 200."""
+    payload = {"message": "test"}
+    response = client.post("/echo", json=payload)
+
+    assert response.status_code == 200
+    assert response.get_json() == payload
+
+
+def test_echo_invalid_json(client: FlaskClient) -> None:
+    """The echo route returns HTTP 400 and invalid_json when body is not a JSON object."""
+    response = client.post(
+        "/echo",
+        data="not-json",
+        content_type="application/json",
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "invalid_json"}
+
+
 def test_unknown_route_returns_not_found(client: FlaskClient) -> None:
     """Unknown routes return a JSON not-found response."""
     response = client.get("/unknown")
