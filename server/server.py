@@ -1,6 +1,6 @@
 """Flask HTTP server implementation."""
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
@@ -15,6 +15,15 @@ def ping() -> tuple[object, int]:
 def status() -> tuple[object, int]:
     """Return the current service status."""
     return jsonify(status="running", service="dev-stage-noah"), 200
+
+
+@app.get("/hello")
+def hello() -> tuple[object, int]:
+    """Return a greeting message, optionally personalized with name."""
+    name = request.args.get("name")
+    if name:
+        return jsonify(message=f"Hello {name}"), 200
+    return jsonify(message="Hello"), 200
 
 
 @app.errorhandler(404)

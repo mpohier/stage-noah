@@ -19,6 +19,24 @@ def test_status_returns_running(client: FlaskClient) -> None:
     assert response.get_json() == {"service": "dev-stage-noah", "status": "running"}
 
 
+def test_hello_default(client: FlaskClient) -> None:
+    """The hello route returns a default greeting without a name parameter."""
+    response = client.get("/hello")
+
+    assert response.status_code == 200, "Hello without name should return HTTP 200"
+    assert response.content_type == "application/json"
+    assert response.get_json() == {"message": "Hello"}
+
+
+def test_hello_with_name(client: FlaskClient) -> None:
+    """The hello route personalizes the greeting when name is provided."""
+    response = client.get("/hello?name=Noah")
+
+    assert response.status_code == 200, "Hello with name should return HTTP 200"
+    assert response.content_type == "application/json"
+    assert response.get_json() == {"message": "Hello Noah"}
+
+
 def test_unknown_route_returns_not_found(client: FlaskClient) -> None:
     """Unknown routes return a JSON not-found response."""
     response = client.get("/unknown")

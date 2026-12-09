@@ -11,6 +11,6 @@ COPY server ./server
 
 RUN pip install --no-cache-dir .
 
-EXPOSE 8080
+EXPOSE 8081
 
 CMD ["python", "-m", "server"]
